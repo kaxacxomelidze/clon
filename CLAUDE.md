@@ -64,7 +64,8 @@ The web server (`server.js`) requires these to be set in `.env`:
 
 > `invoice.upcoming` fires 3 days before renewal (configurable in Stripe dashboard under "Subscriptions and emails"). This is what triggers the pre-renewal reminder email.
 | `SMTP_HOST/PORT/USER/PASS` | No | Enables transactional email |
-| `GOOGLE_CLIENT_ID/SECRET` | No | Enables Google OAuth |
+
+Google OAuth (`google_client_id`/`google_client_secret`) is **not** an env var — it's configured from the `/admin` panel's Settings section and stored in the database (no env-var fallback exists in code, unlike Stripe).
 
 ## Architecture
 
