@@ -86,9 +86,6 @@ export function DemoSection() {
 
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] px-4.5 py-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] text-white/50 backdrop-blur-md mb-6">
-            PROCESS
-          </span>
           <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
             See the cloning process in action
           </h2>

@@ -73,12 +73,6 @@ export function FaqSection() {
 
           {/* Left — sticky */}
           <div className="lg:sticky lg:top-28 self-start">
-            <motion.p
-              initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-              className="text-[10px] font-bold uppercase tracking-[0.28em] text-white/25 mb-5"
-            >
-              FAQ
-            </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.08 }}
               className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight"

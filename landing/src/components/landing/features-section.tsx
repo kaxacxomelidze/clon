@@ -237,12 +237,6 @@ export function FeaturesSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-24">
-          <motion.p
-            initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.28em] mb-6 px-4 py-2 rounded-full border border-white/[0.12] bg-white/[0.04] text-white/55"
-          >
-            THE FEATURES
-          </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1 }}
             className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight text-balance"

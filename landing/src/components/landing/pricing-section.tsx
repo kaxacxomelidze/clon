@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Check, ArrowRight } from "lucide-react";
+import { Check, X, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 const plans = [
@@ -11,7 +11,7 @@ const plans = [
     name: "Starter",
     price: { monthly: 19.99, annual: 15.99 },
     description: "For testing on real projects before committing.",
-    cta: "Get started",
+    cta: "Start now",
     featured: false,
     subTag: "≈ 1 coffee per week",
     features: [
@@ -22,7 +22,7 @@ const plans = [
       "6 Days/Week Support",
       "Cancel Anytime",
     ],
-    limits: [],
+    limits: ["Cloner Extension"],
   },
   {
     name: "Growth",
@@ -39,6 +39,7 @@ const plans = [
       "Visual Builder & Editor",
       "Access to Templates",
       "API Access",
+      "Cloner Extension",
       "6 Days/Week Support",
       "Cancel Anytime",
     ],
@@ -50,16 +51,10 @@ const plans = [
     description: "For high-volume cloning with priority support.",
     cta: "Start now",
     featured: false,
+    includes: "Including Starter + Growth +",
     features: [
       "Unlimited Website Clones",
-      "Unlimited Screens",
-      "Code & ZIP Export",
-      "Figma Export ",
-      "Visual Builder & Editor",
-      "Access to Templates",
-      "API Access",
       "7 Days/Week Priority Support",
-      "Cancel Anytime",
     ],
     limits: [],
   },
@@ -76,13 +71,9 @@ export function PricingSection() {
     <section id="pricing" className="relative py-32 bg-black border-b border-white/[0.06] overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-20">
-          <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-            className="text-[10px] font-semibold uppercase tracking-[0.28em] mb-6 text-white/30">
-            Transparent Pricing
-          </motion.p>
+        <div className="max-w-6xl mx-auto text-center mb-20 flex flex-col items-center">
           <motion.h2 initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight text-balance">Cheaper than a developer's hour
+            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight sm:whitespace-nowrap">Cheaper than a developer's hour
           </motion.h2>
 
           {/* Toggle */}
@@ -174,16 +165,21 @@ export function PricingSection() {
               </Link>
               <div className={`h-px mb-6 ${plan.featured ? "bg-black/10" : "bg-white/[0.08]"}`} />
               <ul className="space-y-3 flex-1">
+                {"includes" in plan && plan.includes && (
+                  <li className={`text-sm font-semibold ${plan.featured ? "text-black" : "text-white"}`}>{plan.includes}</li>
+                )}
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5">
-                    <Check size={14} className={`mt-0.5 shrink-0 ${plan.featured ? "text-black/60" : "text-white/50"}`} />
-                    <span className={`text-sm ${plan.featured ? "text-black/80" : "text-white/60"}`}>{f}</span>
+                    <Check size={14} className="mt-0.5 shrink-0 text-emerald-500" />
+                    <span className={`text-sm ${plan.featured ? "text-black/80" : "text-white/60"}`}>
+                      {f.split(/(\d+)/).map((part, i) => /^\d+$/.test(part) ? <strong key={i} className={`font-bold ${plan.featured ? "text-black" : "text-white"}`}>{part}</strong> : part)}
+                    </span>
                   </li>
                 ))}
                 {plan.limits.map((l) => (
                   <li key={l} className="flex items-start gap-2.5">
-                    <span className={`mt-0.5 text-xs w-3.5 shrink-0 text-center ${plan.featured ? "text-black/20" : "text-white/20"}`}>—</span>
-                    <span className={`text-sm ${plan.featured ? "text-black/30" : "text-white/25"}`}>{l}</span>
+                    <X size={14} className="mt-0.5 shrink-0 text-red-500" />
+                    <span className={`text-sm ${plan.featured ? "text-black/40" : "text-white/35"}`}>{l}</span>
                   </li>
                 ))}
               </ul>

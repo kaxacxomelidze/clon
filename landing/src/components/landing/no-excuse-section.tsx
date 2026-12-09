@@ -37,7 +37,7 @@ function ExcusePill({
       className={className}
     >
       <div 
-        className="px-4 py-2 rounded-full border backdrop-blur-xl text-xs sm:text-sm font-semibold shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
+        className="px-5 py-3 rounded-full border backdrop-blur-xl text-sm sm:text-lg font-semibold shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
         style={{
           background: "linear-gradient(135deg, rgba(167, 139, 250, 0.12), rgba(244, 114, 182, 0.12))",
           borderColor: "rgba(167, 139, 250, 0.25)",

@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { ProblemSection } from "@/components/landing/problem-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { FreedomSection } from "@/components/landing/freedom-section";
+import { NoExcuseSection } from "@/components/landing/no-excuse-section";
 import { BenefitsSection } from "@/components/landing/benefits-section";
 import { ForWhoSection } from "@/components/landing/for-who-section";
 import { PricingSection } from "@/components/landing/pricing-section";
@@ -27,6 +28,7 @@ export default function LandingPage() {
         <ProblemSection />
         <FeaturesSection />
         <FreedomSection />
+        <NoExcuseSection />
         <BenefitsSection />
         <ForWhoSection />
         <TestimonialsSection />

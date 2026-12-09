@@ -27,13 +27,6 @@ export function JoinSection() {
           <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
 
           <div className="relative z-10">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.1 }}
-              className="text-[10px] font-semibold text-white/30 uppercase tracking-[0.28em] mb-6"
-            >
-              Get Started
-            </motion.p>
-
             <motion.h2
               initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.18 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight max-w-2xl mx-auto text-balance"
